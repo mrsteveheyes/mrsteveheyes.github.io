@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import PostList from '../../components/PostList.astro';
 
 export async function getStaticPaths({ paginate }) {
   const posts = (
@@ -12,14 +13,6 @@ export async function getStaticPaths({ paginate }) {
 
 const { page } = Astro.props;
 
-const formatDate = (date) =>
-  date.toLocaleDateString('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-
 const pageUrl = (n) => (n === 1 ? '/posts/' : `/posts/${n}/`);
 const pageNumbers = Array.from({ length: page.lastPage }, (_, i) => i + 1);
 ---
@@ -27,21 +20,7 @@ const pageNumbers = Array.from({ length: page.lastPage }, (_, i) => i + 1);
   {page.data.length === 0 ? (
     <p>No posts yet. Check back soon.</p>
   ) : (
-    <ul class="c-index">
-      {page.data.map((post) => (
-        <li class="c-index__row">
-          <a class="c-index__link" href={`/posts/${post.id}/`}>
-            <time class="c-index__date" datetime={post.data.date.toISOString().slice(0, 10)}>
-              {formatDate(post.data.date)}
-            </time>
-            <div class="c-index__body">
-              <h2 class="c-index__title"><span class="c-index__title-text">{post.data.title}</span></h2>
-              <p class="c-index__description">{post.data.description}</p>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <PostList posts={page.data} />
   )}
 
   {page.lastPage > 1 && (

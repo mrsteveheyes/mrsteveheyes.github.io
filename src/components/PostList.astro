@@ -1,0 +1,27 @@
+---
+const { posts, titleTag = 'h2' } = Astro.props;
+const Title = titleTag;
+
+const formatDate = (date) =>
+  date.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+<ul class="c-index">
+  {posts.map((post) => (
+    <li class="c-index__row">
+      <a class="c-index__link" href={`/posts/${post.id}/`}>
+        <time class="c-index__date" datetime={post.data.date.toISOString().slice(0, 10)}>
+          {formatDate(post.data.date)}
+        </time>
+        <div class="c-index__body">
+          <Title class="c-index__title"><span class="c-index__title-text">{post.data.title}</span></Title>
+          <p class="c-index__description">{post.data.description}</p>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>

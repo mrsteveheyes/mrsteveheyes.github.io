@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getCollection } from 'astro:content';
+
+const latestPosts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+<Base heading="Return to sender." emoji="postbox">
+  <p class="c-postmark" aria-hidden="true">
+    <span class="c-postmark__code">404</span>
+    <span class="c-postmark__label">
+      Address unknown
+      <span class="c-postmark__addressed" data-requested-path></span>
+    </span>
+  </p>
+
+  <p class="c-lost__lede">I couldn't find the page you were looking for. It might have moved, or there could be a typo in the link. Either way, it's come back to you.</p>
+
+  <p>Here are a few places it might have meant to go:</p>
+
+  <ul class="c-lost__routes">
+    <li><a href="/">Home</a></li>
+    <li><a href="/posts/">All posts</a></li>
+    <li><a href="/about/">About me</a></li>
+  </ul>
+
+  {latestPosts.length > 0 && (
+    <>
+      <h2 class="c-lost__heading">Latest posts</h2>
+      <PostList posts={latestPosts} titleTag="h3" />
+    </>
+  )}
+
+  <script is:inline>
+    // textContent, never innerHTML: the path is visitor-controlled.
+    const slot = document.querySelector('[data-requested-path]');
+    if (slot) slot.textContent = 'Addressed to ' + window.location.pathname;
+  </script>
+</Base>

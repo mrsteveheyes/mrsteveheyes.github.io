@@ -309,3 +309,88 @@
   margin: 0 0.6rem;
   color: var(--stone);
 }
+
+/* 404 page: a rubber-stamp postmark that says what happened, in mail terms. */
+.c-postmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  padding: 0.9rem 1.25rem 0.9rem 1rem;
+  border: 3px solid var(--secondary);
+  border-radius: 0.5rem;
+  color: var(--black);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.c-postmark__code {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.c-postmark__label {
+  display: block;
+  padding-left: 1rem;
+  border-left: 2px solid var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.c-postmark__addressed {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--ink-soft);
+  max-width: 22ch;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .c-postmark {
+    animation: stamp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: rotate(-2deg) scale(1.15);
+    }
+
+    to {
+      opacity: 1;
+      transform: rotate(-2deg) scale(1);
+    }
+  }
+}
+
+.c-lost__lede {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.c-lost__routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 0 0 3.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.c-lost__heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
