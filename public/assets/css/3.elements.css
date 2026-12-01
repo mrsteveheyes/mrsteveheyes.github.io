@@ -58,6 +58,16 @@ li::marker {
   color: var(--primary);
 }
 
+blockquote {
+  padding: 0.25rem 0 0.25rem 1.2rem;
+  border-left: 4px solid var(--primary);
+  color: var(--ink-soft);
+}
+
+blockquote > p:last-child {
+  margin-bottom: 0;
+}
+
 html {
   font-size: 0.875em;
   line-height: 1.75;
