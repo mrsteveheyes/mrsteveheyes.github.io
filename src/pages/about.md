@@ -1,5 +1,7 @@
 ---
 layout: ../layouts/Base.astro
+title: About
+description: "Steve Heyes’ beliefs, career and experience as a Technical Leader building teams that use tech to make people’s lives better."
 heading: About me.
 emoji: man
 ---

@@ -7,7 +7,7 @@ const latestPosts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
 ---
-<Base heading="Return to sender." emoji="postbox">
+<Base heading="Return to sender." emoji="postbox" title="Page not found" noindex>
   <p class="c-postmark" aria-hidden="true">
     <span class="c-postmark__code">404</span>
     <span class="c-postmark__label">

@@ -1,5 +1,7 @@
 ---
 layout: ../layouts/Base.astro
+title: Uses
+description: "The tech, tools and processes Steve Heyes uses to help teams work well."
 heading: What I Use.
 emoji: laptop
 ---

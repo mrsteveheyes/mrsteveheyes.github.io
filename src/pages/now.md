@@ -1,5 +1,7 @@
 ---
 layout: ../layouts/Base.astro
+title: Now
+description: "What Steve Heyes is focused on right now, at work and outside it."
 heading: Here's What I'm Doing Now.
 emoji: dart
 ---

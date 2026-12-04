@@ -1,7 +1,7 @@
 ---
 import Base from './Base.astro';
 
-const { title, date } = Astro.props;
+const { title, description, date } = Astro.props;
 // Dates are parsed as UTC midnight, so format in UTC to keep the same day.
 const formattedDate = date.toLocaleDateString('en-GB', {
   day: 'numeric',
@@ -11,7 +11,7 @@ const formattedDate = date.toLocaleDateString('en-GB', {
 });
 const machineDate = date.toISOString().slice(0, 10);
 ---
-<Base heading="Posts." emoji="postbox">
+<Base heading="Posts." emoji="postbox" title={title} description={description} type="article" publishedTime={date}>
   <h1 class="c-post__title">{title}</h1>
   <p class="c-post__date">
     <time datetime={machineDate}>{formattedDate}</time>

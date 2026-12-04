@@ -16,7 +16,12 @@ const { page } = Astro.props;
 const pageUrl = (n) => (n === 1 ? '/posts/' : `/posts/${n}/`);
 const pageNumbers = Array.from({ length: page.lastPage }, (_, i) => i + 1);
 ---
-<Base heading="Posts." emoji="postbox">
+<Base
+  heading="Posts."
+  emoji="postbox"
+  title={page.currentPage === 1 ? 'Posts' : `Posts — page ${page.currentPage}`}
+  description="Writing from Steve Heyes on leading engineering teams, outcomes, flow and building things that make people’s lives better."
+>
   {page.data.length === 0 ? (
     <p>No posts yet. Check back soon.</p>
   ) : (
