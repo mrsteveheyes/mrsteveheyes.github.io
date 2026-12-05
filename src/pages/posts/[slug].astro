@@ -11,6 +11,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Post title={post.data.title} description={post.data.description} date={post.data.date}>
+{/* The card comes from og/posts/[slug].png.ts. */}
+<Post title={post.data.title} description={post.data.description} date={post.data.date} image={`/og/posts/${post.id}.png`}>
   <Content />
 </Post>
