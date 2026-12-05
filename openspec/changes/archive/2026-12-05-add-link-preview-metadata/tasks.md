@@ -11,7 +11,7 @@
 - [x] 2.1 Add the `title`, `description`, `image`, `imageAlt`, `type`, `publishedTime` and `noindex` props with the defaults from design.md, read from frontmatter or props like `heading` and `emoji`. Verify: `pnpm build` succeeds and Home's `<title>` is `Steve Heyes`
 - [x] 2.2 Output `<title>`, the meta description, author, and either a canonical link or `robots noindex`. Verify: built `dist/about/index.html` has canonical `https://steveheyes.co.uk/about/`
 - [x] 2.3 Output the Open Graph tags (type, site_name, locale, title, description, url, image with width, height and alt, plus `article:*` when `type` is `article`) and the Twitter `summary_large_image` tags, all with absolute URLs. Verify: `grep 'og:\|twitter:'` on a built page shows every tag in the link-previews spec, each starting with `https://steveheyes.co.uk/`
-- [ ] 2.4 Output the JSON-LD block (`BlogPosting` for articles, `Person` otherwise). Verify: paste a built post's block into validator.schema.org and get no errors
+- [x] 2.4 Output the JSON-LD block (`BlogPosting` for articles, `Person` otherwise). Verify: paste a built post's block into validator.schema.org and get no errors
 - [x] 2.5 Link the 32px and 16px PNG favicons and the Apple touch icon, and set `theme-color` to `#02a9d0`. Verify: those links appear in built HTML and each file path exists under `public/`
 
 ## 3. Pages supply their metadata
