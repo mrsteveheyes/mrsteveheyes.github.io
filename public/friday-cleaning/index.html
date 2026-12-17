@@ -190,19 +190,32 @@ body.alldone .cert{display:block}
   var rb=document.getElementById('reset'),armed=false;
   rb.addEventListener('click',function(){
     if(!armed){armed=true;rb.textContent='Tap again to clear everything';setTimeout(function(){armed=false;rb.textContent='Clear all ticks'},4000);return}
-    armed=false;rb.textContent='Clear all ticks';apply([]);save();
+    armed=false;rb.textContent='Clear all ticks';apply([]);save();document.getElementById('treset').click();
   });
   /* timer */
-  var left=1800,iv=null,face=document.getElementById('tface'),go=document.getElementById('tgo');
-  function show(){var m=Math.floor(left/60),s=left%60;face.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+  /* Timer state is saved as {left, end}: end is when a running timer finishes, so it keeps counting while the page is closed. */
+  var TKEY='friday-clean-timer',FULL=1800,left=FULL,end=0,iv=null,face=document.getElementById('tface'),go=document.getElementById('tgo');
+  function tsave(){try{localStorage.setItem(TKEY,JSON.stringify({left:left,end:end}))}catch(e){}}
+  function show(){
+    if(end)left=Math.max(0,Math.round((end-Date.now())/1000));
+    if(end&&left<=0){clearInterval(iv);iv=null;end=0;tsave();go.textContent='Start again';face.textContent='Time!';return}
+    if(!end&&left<=0){go.textContent='Start again';face.textContent='Time!';return}
+    var m=Math.floor(left/60),s=left%60;face.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    go.textContent=end?'Pause':(left===FULL?'Start timer':'Resume');
+  }
+  function run(){end=Date.now()+left*1000;tsave();clearInterval(iv);iv=setInterval(show,250);show()}
   go.addEventListener('click',function(){
-    if(iv){clearInterval(iv);iv=null;go.textContent='Start timer';return}
-    if(left<=0)left=1800;
-    go.textContent='Pause';
-    iv=setInterval(function(){left--;show();if(left<=0){clearInterval(iv);iv=null;go.textContent='Start again';face.textContent='Time!'}},1000);
+    if(end){show();end=0;clearInterval(iv);iv=null;tsave();show();return}
+    if(left<=0)left=FULL;
+    run();
   });
-  document.getElementById('tmore').addEventListener('click',function(){left=Math.max(left,0)+300;show()});
-  document.getElementById('treset').addEventListener('click',function(){clearInterval(iv);iv=null;left=1800;show();go.textContent='Start timer'});
+  document.getElementById('tmore').addEventListener('click',function(){
+    if(end){show();left=Math.max(left,0)+300;run()}else{left=Math.max(left,0)+300;tsave();show()}
+  });
+  document.getElementById('treset').addEventListener('click',function(){clearInterval(iv);iv=null;end=0;left=FULL;tsave();show()});
+  (function(){var t;try{t=JSON.parse(localStorage.getItem(TKEY)||'null')}catch(e){}
+    if(t&&typeof t.left==='number'){left=t.left;end=t.end||0}
+    if(end){iv=setInterval(show,250)}show()})();
 })();
 </script>
 </body>
