@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friday cleaning booklet</title>
+<meta name="claude:search" content="A tick-off cleaning booklet for a young person doing the Friday house clean. Jobs run in order: tidy, dust and wipe, bathrooms, vacuum. Each step has a tick box, a progress bar and a 'you're done when' check. Bright, friendly checklist design, also known as a chore chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one tall booklet, five coloured "job" cards, a sticky progress bar. */
+:root{
+  --ink:#1b2a3a; --paper:#eef6f8; --card:#ffffff; --line:#d3e2e8;
+  --teal:#0e8c8a; --sun:#f6b800; --coral:#ec5a50; --blue:#3a6fd8; --green:#2f9e5f;
+  --display:'Fredoka','Trebuchet MS',system-ui,sans-serif; --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.45 var(--body)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
+p{margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+.hero{padding:28px 0 18px}
+.hero .kicker{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:var(--teal)}
+.hero h1{font-size:clamp(2.2rem,8vw,3.4rem);font-weight:700;margin:4px 0 8px}
+.hero p{max-width:34em}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.rules div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.95rem}
+.rules b{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem}
+.prog{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0 12px;border-bottom:2px solid var(--line)}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800}
+.prog .msg{font-weight:600;font-size:.95rem;color:#44596b}
+.track{height:16px;background:#d9e8ee;border-radius:99px;overflow:hidden;margin-top:6px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:99px;transition:width .35s ease}
+.job{background:var(--card);border:2px solid var(--line);border-top:10px solid var(--jc);border-radius:20px;margin-top:22px;padding:18px 16px 8px;box-shadow:0 3px 0 var(--line)}
+.job>header{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--jc);color:#fff;font:700 1.6rem/48px var(--display);text-align:center}
+.job:nth-of-type(2) .num{color:var(--ink)}
+.job h2{font-size:1.7rem}
+.job header p{color:#44596b;font-size:.97rem;margin-top:2px}
+.badge{margin-left:auto;flex:none;align-self:center;font:600 .9rem var(--display);padding:4px 12px;border-radius:99px;background:#e6f2ea;color:#1d6b3f;display:none}
+.job.complete .badge{display:none}
+.job.complete .badge::before{content:"Done ✓"}
+.grp{margin:18px 0 14px}
+.grp h3{font-size:1.2rem;font-weight:600;border-bottom:2px dashed var(--line);padding-bottom:4px}
+.tools{font-size:.9rem;color:#44596b;margin-top:6px}
+.ticks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.ticks label{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:12px;cursor:pointer;min-height:48px}
+.ticks label:hover{background:#f1f8fa}
+.ticks input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:28px;height:28px;border:3px solid var(--jc);border-radius:8px;background:#fff;margin-top:1px;display:grid;place-items:center;transition:background .15s}
+.box::after{content:"";width:8px;height:15px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg) translate(-1px,-1px) scale(0);transition:transform .15s}
+.ticks input:checked+.box{background:var(--jc)}
+.ticks input:checked+.box::after{transform:rotate(45deg) translate(-1px,-1px) scale(1)}
+.job:nth-of-type(2) .ticks input:checked+.box::after{border-color:var(--ink)}
+.ticks input:checked~.tx{color:#7b8d9b;text-decoration:line-through;text-decoration-thickness:2px}
+.ticks input:focus-visible+.box{outline:3px solid var(--ink);outline-offset:2px}
+.done{background:#f0f8f3;border-left:6px solid var(--green);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.95rem}
+.stop{display:flex;gap:14px;align-items:center;background:#fff0ef;border:3px solid var(--coral);border-radius:16px;padding:12px 14px;margin:16px 0 0}
+.sign{flex:none;font:700 1.15rem var(--display);color:#fff;background:var(--coral);border-radius:10px;padding:8px 12px;letter-spacing:.06em}
+.stop.warn{background:#fff8e1;border-color:var(--sun)}
+.stop.warn .sign{background:var(--sun);color:var(--ink);padding:8px 16px}
+.timer{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#e6f4f4;border-radius:16px;padding:12px 16px;margin:10px 0 14px}
+.tface{font:700 2.4rem var(--display);font-variant-numeric:tabular-nums;min-width:4.2ch}
+button{font:700 1rem var(--body);border:0;border-radius:99px;padding:10px 20px;min-height:44px;background:var(--teal);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tbtns{display:flex;gap:8px}
+.foot{text-align:center;margin-top:28px;color:#44596b}
+.foot button{margin-top:10px}
+.cheer{display:none;align-items:center;gap:10px;background:var(--jc);color:#fff;border-radius:14px;padding:10px 14px;margin:14px 0 0;font:600 1.15rem var(--display)}
+.job:nth-of-type(2) .cheer{color:var(--ink)}
+.job.complete .cheer{display:flex;animation:pop .5s ease}
+.job.complete{box-shadow:0 3px 0 var(--jc)}
+@keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.grand{position:fixed;inset:0;z-index:15;display:none;place-items:center;background:rgba(27,42,58,.6);padding:16px}
+.grand.show{display:grid}
+.grand .card{background:#fff;border-radius:24px;border-top:12px solid var(--sun);padding:24px 22px;max-width:420px;text-align:center;animation:pop .6s ease}
+.grand .card h2{font-size:2.4rem;margin:6px 0}
+.grand .card p{margin-bottom:16px}
+.cert{display:none;margin-top:22px}
+body.alldone .cert{display:block}
+.certin{background:#fffbe6;border:4px double var(--sun);border-radius:20px;padding:22px 16px;text-align:center}
+.ck{font:600 .95rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:#8a6500}
+.certin h2{font-size:2.2rem;margin:6px 0 8px}
+.grp{position:relative}
+.grp>*{transition:opacity .4s,filter .4s}
+.grp.complete>*:not(.stamp){opacity:.45;filter:saturate(.3)}
+.stamp{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);pointer-events:none;z-index:2}
+.grp.complete .stamp{display:block;animation:stampin .45s ease}
+.stamp span{display:block;font:700 clamp(1.5rem,7vw,2.4rem) var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--green);border:5px double var(--green);border-radius:12px;padding:2px 18px;background:rgba(255,255,255,.55);white-space:nowrap}
+@keyframes stampin{0%{transform:translate(-50%,-50%) rotate(-8deg) scale(1.7);opacity:0}100%{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}}
+@media print{.grand,#fx{display:none!important}}
+@media print{.prog,.timer,.foot button{display:none}.job{break-inside:avoid;box-shadow:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+  <div class="kicker">Friday jobs</div>
+  <h1>Cleaning booklet</h1>
+  <p>Four jobs, in order. Tick each step when it's done. Take your time.</p>
+  <div class="rules">
+    <div><b>Read each step</b>before you start it.</div>
+    <div><b>Pink spray and Mr Sheen</b>are different. The tools line tells you which.</div>
+    <div><b>Not sure?</b>Just do your best. That's all anyone needs.</div>
+  </div>
+</div>
+<div class="prog" role="status">
+  <div class="row"><span id="count">0 of 43 done</span><span class="msg" id="msg">Let's go!</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+<section class="job" data-job style="--jc:var(--teal)"><header><span class="num">1</span><div><h2>Tidy everywhere</h2><p>Put things where they live. Do the easy rooms first, then the playroom last.</p></div><span class="badge" aria-live="polite"></span></header><div class="grp"><h3>Everywhere except the playroom</h3><ul class="ticks"><li class=""><label for="c1"><input type="checkbox" id="c1"><span class="box" aria-hidden="true"></span><span class="tx">Pick up anything on the floor that doesn't belong, stairs included, and put it where it lives</span></label></li><li class=""><label for="c2"><input type="checkbox" id="c2"><span class="box" aria-hidden="true"></span><span class="tx">Tidy all the surfaces: the chairs, the fireplace and window ledge in the lounge, the kitchen surfaces and the table</span></label></li></ul><p class="done"><b>You're done when:</b> you can see the floor, the stairs and all the surfaces, and everything is back where it lives.</p></div><div class="grp"><h3>Playroom</h3><ul class="ticks"><li class=""><label for="c7"><input type="checkbox" id="c7"><span class="box" aria-hidden="true"></span><span class="tx">Set the 30 minute timer below and press Start</span></label></li><li class=""><label for="c8"><input type="checkbox" id="c8"><span class="box" aria-hidden="true"></span><span class="tx">Pack away one toy or activity at a time, making sure it goes where it lives, until the timer goes off</span></label></li></ul><p class="done"><b>You're done when:</b> the timer has gone off. Half an hour of tidying is a proper job, so it's fine if it isn't perfect. Getting distracted? Press +5 minutes to add more time to your timer.</p></div><div class="timer" id="timer"><div class="tface" id="tface">30:00</div><div class="tbtns"><button type="button" id="tgo">Start timer</button><button type="button" id="tmore">+5 minutes</button><button type="button" id="treset" class="ghost">Reset</button></div></div></section>
+<section class="job" data-job style="--jc:var(--sun)"><header><span class="num">2</span><div><h2>Dust and wipe</h2><p>Top to bottom, one room at a time. Two different sprays, so read the tools line each time.</p></div><span class="badge" aria-live="polite"></span></header><div class="stop"><span class="sign">STOP</span><p><b>Do NOT wipe the TV.</b> Leave it completely alone, even if it looks dusty.</p></div><div class="grp"><h3>Lounge</h3><p class="tools"><b>You need:</b> Mr Sheen and the yellow cloth from under the sink.</p><ul class="ticks"><li class=""><label for="c11"><input type="checkbox" id="c11"><span class="box" aria-hidden="true"></span><span class="tx">Get the Mr Sheen and its yellow cloth from under the sink</span></label></li><li class=""><label for="c12"><input type="checkbox" id="c12"><span class="box" aria-hidden="true"></span><span class="tx">Wipe down the fireplace. Move things out of the way so you can wipe it all properly, then put them back</span></label></li><li class=""><label for="c13"><input type="checkbox" id="c13"><span class="box" aria-hidden="true"></span><span class="tx">Wipe the window ledges</span></label></li><li class=""><label for="c14"><input type="checkbox" id="c14"><span class="box" aria-hidden="true"></span><span class="tx">Wipe the cupboards</span></label></li><li class=""><label for="c15"><input type="checkbox" id="c15"><span class="box" aria-hidden="true"></span><span class="tx">Wipe the soundbar (not the TV!)</span></label></li><li class=""><label for="c16"><input type="checkbox" id="c16"><span class="box" aria-hidden="true"></span><span class="tx">Put the Mr Sheen and yellow cloth back under the sink</span></label></li></ul><p class="done"><b>You're done when:</b> you can run a finger along the ledges and cupboards and it comes away clean.</p></div><div class="grp"><h3>Kitchen</h3><p class="tools"><b>You need:</b> the pink spray and a kitchen cloth.</p><ul class="ticks"><li class=""><label for="c17"><input type="checkbox" id="c17"><span class="box" aria-hidden="true"></span><span class="tx">Get the pink spray (Method anti-bac all-purpose cleaner) and a kitchen cloth</span></label></li><li class=""><label for="c19"><input type="checkbox" id="c19"><span class="box" aria-hidden="true"></span><span class="tx">Spray and wipe the hob (only when it is cold), the surfaces and the table. Lift things up as you wipe so the whole surface is clean</span></label></li><li class=""><label for="c22"><input type="checkbox" id="c22"><span class="box" aria-hidden="true"></span><span class="tx">Spray and wipe the sink and taps</span></label></li><li class=""><label for="c23"><input type="checkbox" id="c23"><span class="box" aria-hidden="true"></span><span class="tx">Put the kitchen cloth in the washing basket</span></label></li></ul><p class="done"><b>You're done when:</b> there are no crumbs or sticky bits when you run your (clean) hand over the worktops and table.</p></div></section>
+<section class="job" data-job style="--jc:var(--coral)"><header><span class="num">3</span><div><h2>Bathrooms</h2><p>Three jobs: the downstairs loo, the utility shower and the upstairs bathroom. Always do the toilet last.</p></div><span class="badge" aria-live="polite"></span></header><div class="stop warn"><span class="sign">Tip</span><p><b>Toilet bleach.</b> Point the bottle away from you, and try not to get it on your clothes. If you get it on your skin, don't stress, but wash it off as soon as you can.</p></div><div class="grp"><h3>Downstairs loo</h3><p class="tools"><b>You need:</b> pink spray, a cloth from under the sink, duster, and toilet bleach and brush.</p><ul class="ticks"><li class=""><label for="c24"><input type="checkbox" id="c24"><span class="box" aria-hidden="true"></span><span class="tx">Get the pink spray and a cloth from under the sink</span></label></li><li class=""><label for="c25"><input type="checkbox" id="c25"><span class="box" aria-hidden="true"></span><span class="tx">Dust the radiator with the duster to get the marks off</span></label></li><li class=""><label for="c26"><input type="checkbox" id="c26"><span class="box" aria-hidden="true"></span><span class="tx">Spray and wipe the sink and taps</span></label></li><li class=""><label for="c27"><input type="checkbox" id="c27"><span class="box" aria-hidden="true"></span><span class="tx">Check the toilet bowl is clear of paper or anything else. Flush if it isn't</span></label></li><li class=""><label for="c28"><input type="checkbox" id="c28"><span class="box" aria-hidden="true"></span><span class="tx">Squirt the toilet bleach (it lives by the toilet) into the bowl and round the sides, scrub all round with the toilet brush, then flush and put the brush back in its holder</span></label></li><li class=""><label for="c31"><input type="checkbox" id="c31"><span class="box" aria-hidden="true"></span><span class="tx">Wipe the outside of the toilet, the seat and the handle with the cloth</span></label></li><li class=""><label for="c33"><input type="checkbox" id="c33"><span class="box" aria-hidden="true"></span><span class="tx">Put the cloth in the washing basket</span></label></li><li class=""><label for="c34"><input type="checkbox" id="c34"><span class="box" aria-hidden="true"></span><span class="tx">Wash your hands</span></label></li></ul><p class="done"><b>You're done when:</b> the sink shines, the bowl is clean all the way round and the radiator has no marks.</p></div><div class="grp"><h3>Utility shower</h3><p class="tools"><b>You need:</b> pink spray, the squeegee and the sponge (the sponge lives in this shower).</p><ul class="ticks"><li class=""><label for="c35"><input type="checkbox" id="c35"><span class="box" aria-hidden="true"></span><span class="tx">Take all the shampoos, soaps and bottles out of the shower</span></label></li><li class=""><label for="c36"><input type="checkbox" id="c36"><span class="box" aria-hidden="true"></span><span class="tx">Spray the shower glass with the pink spray, then wipe it clean with the squeegee hanging in the shower, top to bottom</span></label></li><li class=""><label for="c38"><input type="checkbox" id="c38"><span class="box" aria-hidden="true"></span><span class="tx">Spray the base of the shower with the pink spray and scrub it with the sponge that lives in the shower</span></label></li><li class=""><label for="c40"><input type="checkbox" id="c40"><span class="box" aria-hidden="true"></span><span class="tx">Rinse the base so the spray goes down the drain</span></label></li><li class=""><label for="c41"><input type="checkbox" id="c41"><span class="box" aria-hidden="true"></span><span class="tx">Put the bottles back</span></label></li></ul><p class="done"><b>You're done when:</b> the glass is clear with no streaks and the base feels smooth, not gritty or slimy.</p></div><div class="grp"><h3>Upstairs bathroom</h3><p class="tools"><b>You need:</b> pink spray, a cloth from under the sink, and toilet bleach and brush (by the toilet).</p><ul class="ticks"><li class=""><label for="c42"><input type="checkbox" id="c42"><span class="box" aria-hidden="true"></span><span class="tx">Get the pink spray and a cloth from under the sink</span></label></li><li class=""><label for="c47"><input type="checkbox" id="c47"><span class="box" aria-hidden="true"></span><span class="tx">Spray and wipe the sink and taps with the cloth</span></label></li><li class=""><label for="c48"><input type="checkbox" id="c48"><span class="box" aria-hidden="true"></span><span class="tx">Toilet: check the bowl is clear, squirt the bleach, scrub with the brush, then flush</span></label></li><li class=""><label for="c49"><input type="checkbox" id="c49"><span class="box" aria-hidden="true"></span><span class="tx">Wipe the outside of the toilet, the seat and the handle with the cloth</span></label></li><li class=""><label for="c53"><input type="checkbox" id="c53"><span class="box" aria-hidden="true"></span><span class="tx">Put the cloth in the washing basket</span></label></li><li class=""><label for="c54"><input type="checkbox" id="c54"><span class="box" aria-hidden="true"></span><span class="tx">Wash your hands</span></label></li></ul><p class="done"><b>You're done when:</b> the sink and taps are clear of marks and the toilet is clean.</p></div></section>
+<section class="job" data-job style="--jc:var(--blue)"><header><span class="num">4</span><div><h2>Vacuum everything</h2><p>Vacuum last, so you only get it out once.</p></div><span class="badge" aria-live="polite"></span></header><div class="grp"><h3>Get ready</h3><ul class="ticks"><li class=""><label for="c56"><input type="checkbox" id="c56"><span class="box" aria-hidden="true"></span><span class="tx">Pick up any bits and shoes still on the floor</span></label></li></ul></div><div class="grp"><h3>Vacuum these places</h3><ul class="ticks"><li class=""><label for="c57"><input type="checkbox" id="c57"><span class="box" aria-hidden="true"></span><span class="tx">Lounge: move the dog bed and the footrest out of the way, lift up and shake the rug, then vacuum</span></label></li><li class=""><label for="c58"><input type="checkbox" id="c58"><span class="box" aria-hidden="true"></span><span class="tx">Dining room: move the chairs and the bench out of the way so you can vacuum all around them, and make sure you get on and around the doormat</span></label></li><li class=""><label for="c73"><input type="checkbox" id="c73"><span class="box" aria-hidden="true"></span><span class="tx">Kitchen: move the chairs so the whole floor is vacuumed properly</span></label></li><li class=""><label for="c59"><input type="checkbox" id="c59"><span class="box" aria-hidden="true"></span><span class="tx">Hallway</span></label></li><li class=""><label for="c60"><input type="checkbox" id="c60"><span class="box" aria-hidden="true"></span><span class="tx">The carpeted bit by the study</span></label></li><li class=""><label for="c61"><input type="checkbox" id="c61"><span class="box" aria-hidden="true"></span><span class="tx">The entrance</span></label></li><li class=""><label for="c62"><input type="checkbox" id="c62"><span class="box" aria-hidden="true"></span><span class="tx">Playroom (everywhere you can reach)</span></label></li><li class=""><label for="c74"><input type="checkbox" id="c74"><span class="box" aria-hidden="true"></span><span class="tx">Stairs: leave the vacuum on the floor, and only vacuum as far as the hose will reach</span></label></li><li class=""><label for="c75"><input type="checkbox" id="c75"><span class="box" aria-hidden="true"></span><span class="tx">Check the house to make sure everything is back where it lives after vacuuming</span></label></li></ul><p class="done"><b>You're done when:</b> every floor has lines from the vacuum and no crumbs, fluff or bits left behind.</p></div></section>
+
+<section class="cert" id="cert"><div class="certin"><p class="ck">Well done!</p><h2>All the jobs are ticked</h2><p>If you followed all these steps correctly, Mommy will transfer £30 to your bank account when she's home.</p></div></section>
+<div class="grand" id="grand" role="dialog" aria-label="All done"><div class="card"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><path d="M28 14h40v26a20 20 0 0 1-40 0z" fill="#f6b800"/><path d="M28 20H14c0 14 6 22 16 24M68 20h14c0 14-6 22-16 24" fill="none" stroke="#f6b800" stroke-width="6" stroke-linecap="round"/><rect x="42" y="58" width="12" height="14" fill="#d99a00"/><rect x="30" y="72" width="36" height="10" rx="4" fill="#0e8c8a"/><path d="M48 22l3.5 7.5 8 1-6 5.5 1.7 8L48 40l-7.2 4 1.7-8-6-5.5 8-1z" fill="#fff"/></svg><h2>You did it!</h2><p>Well done! If you followed all these steps correctly, Mommy will transfer £30 to your bank account when she's home.</p><button type="button" id="gclose">OK</button></div></div>
+<div class="foot">
+  <p>Made for the Friday clean. Thank you for helping!</p>
+  <button type="button" class="ghost" id="reset">Clear all ticks</button>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='friday-clean-ticks', boxes=[].slice.call(document.querySelectorAll('.ticks input')), total=boxes.length;
+  var ready=false,wasAll=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cheers=['Tidy done! Everything is back where it lives.','Wiped and gleaming. Look how clean it is!','Bathrooms done. It\'s all sparkling!','All vacuumed. Floors of fame!'];
+  document.querySelectorAll('[data-job]').forEach(function(j,i){j.insertAdjacentHTML('beforeend','<div class="cheer" role="status"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span>'+(cheers[i]||'Job done!')+'</span></div>')});
+  var cv=document.createElement('canvas');cv.id='fx';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  document.querySelectorAll('.grp').forEach(function(g){g.insertAdjacentHTML('beforeend','<div class="stamp" aria-hidden="true"><span>Completed</span></div>')});
+  /* glitter confetti */
+  var ps=[],raf=0,COLS=['#ffd34d','#fff3b0','#e8eef2','#7fe0dd','#ff9fbf','#9db8ff','#ffffff'];
+  function launch(list){
+    if(reduce)return;
+    list.forEach(function(p){ps.push({x:p.x,y:p.y,vx:p.vx,vy:p.vy,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,w:4+Math.random()*7,star:Math.random()<.4,col:COLS[Math.floor(Math.random()*COLS.length)],age:0,life:p.life,ph:Math.random()*6.28})});
+    if(!raf){cv.width=innerWidth;cv.height=innerHeight;raf=requestAnimationFrame(frame)}
+  }
+  function frame(){
+    var c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
+    ps=ps.filter(function(p){return p.age<p.life});
+    ps.forEach(function(p){
+      p.age++;p.vy+=.16;p.vx*=.992;p.vy*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      var a=Math.min(1,(p.life-p.age)/30)*(.6+.4*Math.sin(p.age*.45+p.ph));
+      c.save();c.globalAlpha=Math.max(a,0);c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.col;
+      if(p.star){var s=p.w*1.1;c.beginPath();c.moveTo(0,-s);c.quadraticCurveTo(0,0,s,0);c.quadraticCurveTo(0,0,0,s);c.quadraticCurveTo(0,0,-s,0);c.quadraticCurveTo(0,0,0,-s);c.fill()}
+      else c.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);
+      c.restore();
+    });
+    if(ps.length)raf=requestAnimationFrame(frame);else{raf=0;c.clearRect(0,0,cv.width,cv.height)}
+  }
+  function burst(x,y,n){var l=[];for(var i=0;i<n;i++){var a=Math.random()*6.283,s=3+Math.random()*9;l.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,life:70+Math.random()*50})}launch(l)}
+  function rain(n){var l=[];for(var i=0;i<n;i++)l.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.5,vx:(Math.random()-.5)*3,vy:1+Math.random()*2.5,life:200+Math.random()*60});launch(l)}
+  function cheerGroup(g){var r=g.getBoundingClientRect();burst(r.left+r.width/2,Math.min(Math.max(r.top+r.height/2,90),innerHeight-90),70)}
+  function cheer(j){var r=j.getBoundingClientRect();burst(innerWidth/2,Math.min(Math.max(r.bottom-60,90),innerHeight-90),130)}
+  function grand(){document.getElementById('grand').classList.add('show');rain(200);setTimeout(function(){rain(150)},900)}
+  document.getElementById('gclose').addEventListener('click',function(){document.getElementById('grand').classList.remove('show');var ct=document.getElementById('cert');if(ct&&ct.scrollIntoView)ct.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(){var ids=boxes.filter(function(b){return b.checked}).map(function(b){return b.id});try{localStorage.setItem(KEY,JSON.stringify(ids))}catch(e){}return ids}
+  function msg(p){return p===0?"Let's go!":p<.25?"Good start!":p<.5?"Keep going, you're flying.":p<.75?"Over halfway!":p<1?"Nearly there!":"All done. Brilliant job!"}
+  function update(){
+    var d=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('count').textContent=d+' of '+total+' done';
+    document.getElementById('fill').style.width=(100*d/total)+'%';
+    document.getElementById('msg').textContent=msg(d/total);
+    var all=d===total;
+    document.body.classList.toggle('alldone',all);
+    
+    if(ready&&all&&!wasAll)grand();
+    wasAll=all;
+    document.querySelectorAll('.grp').forEach(function(g){var gb=g.querySelectorAll('.ticks input');if(!gb.length)return;var gw=g.classList.contains('complete'),gn=[].every.call(gb,function(b){return b.checked});g.classList.toggle('complete',gn);if(ready&&gn&&!gw)cheerGroup(g)});
+    document.querySelectorAll('[data-job]').forEach(function(j){
+      var bs=j.querySelectorAll('.ticks input');
+      var wasDone=j.classList.contains('complete'),nowDone=[].every.call(bs,function(b){return b.checked});
+      j.classList.toggle('complete',nowDone);
+      if(ready&&nowDone&&!wasDone&&!(d===total))cheer(j);
+    });
+  }
+  function apply(ids){boxes.forEach(function(b){b.checked=ids.indexOf(b.id)>-1});update()}
+  var h=window.claude&&window.claude.hot;
+  document.addEventListener('change',function(){var ids=save();update();if(h&&h.snapshot)h.snapshot(function(){return {ids:ids}})});
+  apply(load());
+  ready=true;
+  if(h&&h.ready)h.ready(function(d){if(d&&d.ids){ready=false;apply(d.ids);save();ready=true}});
+  var rb=document.getElementById('reset'),armed=false;
+  rb.addEventListener('click',function(){
+    if(!armed){armed=true;rb.textContent='Tap again to clear everything';setTimeout(function(){armed=false;rb.textContent='Clear all ticks'},4000);return}
+    armed=false;rb.textContent='Clear all ticks';apply([]);save();
+  });
+  /* timer */
+  var left=1800,iv=null,face=document.getElementById('tface'),go=document.getElementById('tgo');
+  function show(){var m=Math.floor(left/60),s=left%60;face.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+  go.addEventListener('click',function(){
+    if(iv){clearInterval(iv);iv=null;go.textContent='Start timer';return}
+    if(left<=0)left=1800;
+    go.textContent='Pause';
+    iv=setInterval(function(){left--;show();if(left<=0){clearInterval(iv);iv=null;go.textContent='Start again';face.textContent='Time!'}},1000);
+  });
+  document.getElementById('tmore').addEventListener('click',function(){left=Math.max(left,0)+300;show()});
+  document.getElementById('treset').addEventListener('click',function(){clearInterval(iv);iv=null;left=1800;show();go.textContent='Start timer'});
+})();
+</script>
+</body>
+</html>
